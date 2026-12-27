@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Unzip
         run: |
           mkdir -p extracted
           unzip -o "extracted/VoxStudio.zip" -d extracted/
