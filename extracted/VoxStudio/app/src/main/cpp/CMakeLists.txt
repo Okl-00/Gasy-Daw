@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(voxstudio CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(oboe REQUIRED CONFIG)
+add_library(voxstudio SHARED engine.cpp jni.cpp)
+target_compile_options(voxstudio PRIVATE -Wall -O3 -fno-math-errno)
+target_link_libraries(voxstudio oboe::oboe log)
+target_link_options(voxstudio PRIVATE -Wl,-z,max-page-size=16384)
