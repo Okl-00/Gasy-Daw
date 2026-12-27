@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract zip
-        run: unzip your-file.zip -d extracted_folder
+        run: unzip files (5).zip -d extracted_folder/rm files (5).zip
       - name: Commit extracted files
         run: |
           git config user.name "github-actions"
