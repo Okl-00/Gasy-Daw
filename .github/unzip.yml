@@ -1,0 +1,20 @@
+name: Unzip File
+on: workflow_dispatch # Allows you to trigger this manually
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Allows the workflow to commit the extracted files
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip
+        run: unzip your-file.zip -d extracted_folder
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add .
+          git commit -m "Extract zip contents"
+          git push
+          
