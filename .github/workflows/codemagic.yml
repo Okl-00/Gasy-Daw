@@ -1,0 +1,25 @@
+
+workflows:
+  android-apk:
+    name: Android APK Build
+
+    max_build_duration: 60
+
+    environment:
+      vars:
+        PACKAGE_NAME: "com.example.monapplication"
+
+    scripts:
+      - name: Prepare Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          chmod +x gradlew
+
+      - name: Build APK
+        script: |
+          ./gradlew assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+      - app/build/outputs/apk/**/*.apk
+      
